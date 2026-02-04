@@ -1,0 +1,42 @@
+# fly.toml
+app = "weather-forecast-backend"
+
+kill_signal = "SIGINT"
+kill_timeout = 10
+
+[env]
+  PORT = "3000"
+  NODE_ENV = "production"
+  MONGODB_URI = "mongodb://127.0.0.1:27017/weather_forecast_db"
+  BOT_SECRET_TOKEN = "skisuggest-bot"
+  CORS_ORIGIN = "*"
+
+[[services]]
+  internal_port = 3000
+  protocol = "tcp"
+
+  [services.concurrency]
+    type = "connections"
+    hard_limit = 25
+    soft_limit = 20
+
+  [[services.ports]]
+    port = 80
+    handlers = ["http"]
+    force_https = true
+
+  [[services.ports]]
+    port = 443
+    handlers = ["tls", "http"]
+
+  [services.http_checks]
+    interval = 30000
+    timeout = 5000
+    path = "/health"
+    method = "get"
+    protocol = "http"
+
+# Volume для сохранения данных MongoDB между перезапусками
+[mounts]
+  source = "mongodb_data"
+  destination = "/data/db"

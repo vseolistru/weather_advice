@@ -1,0 +1,13 @@
+# .gitignore
+node_modules/
+.env
+.env.local
+.env.production
+.env.example
+logs/
+.DS_Store
+.vscode/
+.idea/
+*.log
+/data/db/
+/tmp/
